@@ -1,0 +1,77 @@
+{
+  "sql_injection": {
+    "severity": "critical",
+    "patterns": [
+      "execute\\s*\\([^)]*\\+[^)]*\\)",
+      "cursor\\.execute\\s*\\([^)]*%[^)]*\\)",
+      "query\\s*=\\s*['\"].*\\+.*['\"]"
+    ],
+    "description": "SQL Injection vulnerability detected",
+    "languages": ["python", "javascript", "php", "java"]
+  },
+  "xss": {
+    "severity": "high",
+    "patterns": [
+      "innerHTML\\s*=",
+      "document\\.write\\s*\\(",
+      "eval\\s*\\(",
+      "dangerouslySetInnerHTML"
+    ],
+    "description": "Cross-Site Scripting (XSS) vulnerability",
+    "languages": ["javascript", "typescript"]
+  },
+  "hardcoded_secrets": {
+    "severity": "critical",
+    "patterns": [
+      "password\\s*=\\s*['\"][^'\"]+['\"]",
+      "api_key\\s*=\\s*['\"][^'\"]+['\"]",
+      "secret\\s*=\\s*['\"][^'\"]+['\"]",
+      "token\\s*=\\s*['\"][A-Za-z0-9]{20,}['\"]"
+    ],
+    "description": "Hardcoded credentials detected",
+    "languages": ["python", "javascript", "java", "go"]
+  },
+  "path_traversal": {
+    "severity": "high",
+    "patterns": [
+      "open\\s*\\([^)]*\\+[^)]*\\)",
+      "readFile\\s*\\([^)]*\\+[^)]*\\)",
+      "\\.\\.\\/",
+      "os\\.path\\.join\\s*\\([^)]*user"
+    ],
+    "description": "Path traversal vulnerability",
+    "languages": ["python", "javascript", "php"]
+  },
+  "command_injection": {
+    "severity": "critical",
+    "patterns": [
+      "os\\.system\\s*\\([^)]*\\+",
+      "subprocess\\.call\\s*\\([^)]*shell\\s*=\\s*True",
+      "exec\\s*\\(",
+      "child_process\\.exec\\s*\\("
+    ],
+    "description": "Command injection vulnerability",
+    "languages": ["python", "javascript", "php"]
+  },
+  "insecure_deserialization": {
+    "severity": "critical",
+    "patterns": [
+      "pickle\\.loads\\s*\\(",
+      "yaml\\.load\\s*\\([^)]*Loader\\s*=\\s*yaml\\.Loader",
+      "JSON\\.parse\\s*\\([^)]*user"
+    ],
+    "description": "Insecure deserialization",
+    "languages": ["python", "javascript", "java"]
+  },
+  "weak_crypto": {
+    "severity": "medium",
+    "patterns": [
+      "md5\\s*\\(",
+      "sha1\\s*\\(",
+      "DES\\s*\\(",
+      "Random\\s*\\("
+    ],
+    "description": "Weak cryptographic algorithm",
+    "languages": ["python", "javascript", "java", "go"]
+  }
+}
